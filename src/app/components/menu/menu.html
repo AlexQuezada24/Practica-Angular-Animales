@@ -1,0 +1,77 @@
+<div class="card text-center p-3">
+  <div class="row fw-bold">
+    <div class="col-12"><label>Lista de animales</label></div>
+  </div>
+
+  <!-- Mostrar solo el formulario si mostrarFormulario es true -->
+  @if (mostrarFormulario) {
+    <form #animalForm="ngForm" (ngSubmit)="guardarAnimal()" class="card p-3 my-3 text-start shadow-sm" novalidate>
+      <h5 class="text-center mb-3">Agregar Nuevo Animal</h5>
+      
+      <div class="mb-3">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" class="form-control" id="titulo" [(ngModel)]="nuevoAnimal.titulo" name="titulo" required placeholder="Ej: Perro" #titulo="ngModel" [class.is-invalid]="titulo.invalid && titulo.touched">
+        @if(titulo.invalid && titulo.touched) {
+          <div class="invalid-feedback">
+            El título es obligatorio.
+          </div>
+        }
+      </div>
+      
+      <div class="mb-3">
+        <label for="imagen" class="form-label">Nombre del archivo de imagen (en carpeta img/)</label>
+        <input type="text" class="form-control" id="imagen" [(ngModel)]="nuevoAnimal.imagen" name="imagen" required placeholder="Ej: perro.jpg" #imagen="ngModel" [class.is-invalid]="imagen.invalid && imagen.touched">
+        @if(imagen.invalid && imagen.touched) {
+          <div class="invalid-feedback">
+            El nombre del archivo es obligatorio.
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="descripcion" class="form-label">Descripción</label>
+        <textarea class="form-control" id="descripcion" [(ngModel)]="nuevoAnimal.descripcion" name="descripcion" required placeholder="Una breve descripción del animal" #descripcion="ngModel" [class.is-invalid]="descripcion.invalid && descripcion.touched"></textarea>
+        @if(descripcion.invalid && descripcion.touched) {
+          <div class="invalid-feedback">
+            La descripción es obligatoria.
+          </div>
+        }
+      </div>
+      
+      <div class="mb-3">
+        <label for="razas" class="form-label">Razas (separadas por comas)</label>
+        <input type="text" class="form-control" id="razas" [(ngModel)]="nuevoAnimal.razas" name="razas" placeholder="Ej: Doberman, Pitbull, Pug">
+      </div>
+
+
+      <div class="d-flex justify-content-end">
+        <button type="button" class="btn btn-secondary me-2" (click)="cancelar()">Cancelar</button>
+        <button type="submit" class="btn btn-success" [disabled]="animalForm.invalid">Guardar</button>
+      </div>
+    </form>
+  } @else {
+    <!-- Vista de lista de animales -->
+    <div class="row mt-3">
+      <div class="col-8">
+        @for (elemento of cards; track elemento; let indiceActual = $index) {
+          <app-tarjeta [indice]="indiceActual" (selectedCard)="recibirValor($event)" [card]="elemento"></app-tarjeta>
+        }
+      </div>
+      <div class="col-4">
+        <div class="row">
+          <div class="col-12"><label>Razas Populares</label></div>
+        </div>
+        <div class="card">
+          <ul>
+            @for (razas of cards[indiceSeleccionado].razas; track razas) {
+              <li>{{ razas }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-end mt-3">
+      <button class="btn btn-primary" (click)="mostrarFormulario = true">Agregar animal</button>
+    </div>
+  }
+</div>

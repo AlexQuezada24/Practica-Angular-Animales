@@ -1,0 +1,14 @@
+<div class="d-flex align-items-center border rounded p-3 mb-3 shadow-sm bg-white" (click)="seleccionDeTarjeta()">
+  <div class="row">
+    <div class="col-4">
+    </div>
+  </div>
+  <img [src]="card.imagen"
+       [alt]="card.titulo"
+       class="img-thumbnail me-3"
+       style="width:200px;height:200px;object-fit:cover;">
+  <div class="flex-grow-1">
+    <h5 class="text-center mb-2">{{ card.titulo }}</h5>
+    <p class="mb-0">{{ card.descripcion }}</p>
+  </div>
+</div>
